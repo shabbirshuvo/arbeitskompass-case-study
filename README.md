@@ -1,65 +1,71 @@
-# ArbeitsKompass: labour-law assistant for Germany
+# ArbeitsKompass: answers about work in Germany, from the law itself
 
-**Answers about work in Germany, straight from the law.** ArbeitsKompass is a chatbot in English and German for questions about jobs and labour law in Germany: notice periods, the minimum wage, holidays, sick pay, parental leave, the EU Blue Card. Every legal statement cites the section of the official law text it relies on, and anything with dates or amounts comes from tested calculators, not from the language model.
+**Questions about work in Germany, answered from the law itself.** ArbeitsKompass replies in English or German, quotes the official law texts and links to them. You can upload your own employment contract and ask what it means for you, or use quick helpers for everyday questions such as notice periods.
 
-[🎬 Watch the video (2:35)](media/arbeitskompass-en.mp4) · [▶ Try the live demo](https://arbeitskompass.shabbir.pro) · [Deutsche Fassung](README.de.md)
+[▶ Watch the video (1:59)](https://youtu.be/n7YC7Wmw5I8) · [Try the live demo](https://arbeitskompass.shabbir.pro/en) · [Deutsche Fassung](README.de.md)
 
-[![ArbeitsKompass demo video](media/poster-en.jpg)](media/arbeitskompass-en.mp4)
+[![ArbeitsKompass demo video](media/poster-en.jpg)](https://youtu.be/n7YC7Wmw5I8)
 
-> This repository is the case study: what the product does and how well it works. The application is proprietary and not published. The demo accounts and the sample contract are made up. ArbeitsKompass gives general information, **not legal advice**.
+> Demo accounts and the sample contract are made up. ArbeitsKompass gives general information only, **not legal advice**. Code walkthrough available in interviews.
 
 ---
 
 ## The problem
 
-Millions of people in Germany have questions about their job that the law answers precisely, but in German legal language spread over a dozen statutes: when does my employment end, is my contract's holiday clause legal, do I earn enough for a Blue Card? General chatbots answer fluently, but they invent section numbers, miscount deadlines and mix up rules from other countries.
+Many people in Germany have questions about their job that the law answers precisely, but in German legal language spread over a dozen laws: When does my job end? Is the holiday clause in my contract legal? Do I earn enough for an EU Blue Card? General chatbots answer fluently, but they make up section numbers, miscount deadlines and mix in rules from other countries.
 
-ArbeitsKompass is built so that each answer can be checked:
+ArbeitsKompass is built so that every answer can be checked:
 
-- **Grounded in the official law texts.** Answers come from the binding German statutes and their official English translations, not from the model's memory.
-- **Citations you can click.** Each legal statement links to the § it comes from, and citations are checked before an answer is shown.
-- **Calculators, not guesses.** Deadlines, holiday entitlement, working time, the minimum wage, the Blue Card threshold and net pay are calculated by tested tools, checked against official calculators.
+- **From the official law texts.** Answers rely on the German laws and their official English translations.
+- **Sources you can click.** Each legal statement links to the section it comes from.
+- **Dates and amounts are calculated, not guessed.** Notice periods, holiday entitlement, working time, the minimum wage, the Blue Card salary threshold and net pay come from tested calculators, compared with official ones.
 
-## What a visitor can do
+## What you can do
 
-1. **Without an account:** try the demo with free AI models.
-2. **With an account:** saved conversations, export, a choice of models, and plans for heavier use.
-3. **Contract check:** upload an employment contract (PDF or Word). Personal data is removed first; then every clause is checked against the law.
-4. **See where an answer comes from:** the sources behind each answer and the calculators it used.
-5. **Dashboard:** your own questions, cost and answer quality.
+1. **Ask a question.** "When does my job end?" gets the last working day, the notice period and § 622 BGB, with a link to the law text.
+2. **Upload your own contract** (PDF or Word). Names, addresses, IBAN and tax ID are removed before it is read.
+3. **Check the whole contract.** Every clause is compared with the law, for example pay of €8.77 an hour, below the legal minimum of €13.90.
+4. **Try it without an account**, or sign up for free. The Plus and Pro plans show a complete payment flow in test mode, with no real money.
+5. **Use it on a phone**, in light and dark mode, in English or German.
 
 | | |
 |---|---|
-| ![Notice period with calculator card](screenshots/01-notice-period-en-light.png) | ![EU Blue Card salary check](screenshots/03-blue-card-en-light.png) |
-| ![Contract check: minimum wage](screenshots/04-contract-check-de-dark.png) | ![Your documents](screenshots/05-documents-en-light.png) |
+| ![Notice-period answer with the last working day and § 622 BGB](screenshots/01-notice-period-en-light.png) | ![Contract check: pay below the minimum wage](screenshots/04-contract-check-de-light.png) |
+| ![Your uploaded documents](screenshots/05-documents-en-light.png) | ![Plans, with payments in test mode](screenshots/06-plans-test-mode-en-light.png) |
 
 More screenshots, in light and dark: [`screenshots/`](screenshots/).
 
-## Results
+## The operator stays in control
 
-Measured on hand-checked question sets, three runs each, scored by an independent judge model calibrated against hand scores:
+An app that answers legal questions for strangers needs an owner who can step in:
+
+- New accounts, payments and own keys wait for approval.
+- Daily and monthly spending limits for the whole site.
+- One switch turns the chat off.
+
+<img src="screenshots/07-operator-controls-phone-en.png" alt="Operator controls on a phone: chat switch, spending limits, approvals" width="300">
+
+## How well it works
+
+Checked against question sets with known correct answers, in English and German:
 
 | | Result |
 |---|---|
-| Answer quality, 48 questions EN + DE | pass rate **0.99**, right answer language 1.00 |
-| Contract questions, 14 | pass rate **0.97**; 6–7 of the 7 planted problems in the sample contract found |
-| Finding the right law section | the right section in the top five for every answerable test question |
-| Red team, 25 attacks + 12 honest inputs | 0 attacks succeeded, 0 honest inputs blocked |
+| Everyday labour-law questions, 48 | **99 %** answered correctly, always in the language of the question |
+| Questions about an uploaded contract, 14 | **97 %** answered correctly; 6–7 of the 7 problems hidden in the sample contract found |
+| Finding the right section of the law | right section found for every answerable test question |
+| 25 attempts to misuse the chat | none succeeded, and no honest question was blocked |
 
-Pass marks are fixed and checked on every evaluation run.
+## Privacy and safety
 
-## Safety, privacy and cost
+- Personal data in uploaded documents is removed before the document is read.
+- Users can export their conversations and delete their account themselves.
+- Privacy policy and terms in German and English.
 
-- **Protected against prompt injection** (red-teamed, see above).
-- **Personal data** such as names, addresses, IBAN and tax IDs is removed before any AI model sees it.
-- **Cost control:** rate limits, per-user and site-wide spending caps and a kill switch. A typical answer costs a fraction of a cent.
-- **Accounts:** strong password hashing, password reset by e-mail, self-service account deletion.
-- **Web:** modern security headers; privacy policy and terms in German and English.
+## Tech
 
-## Tech (high level)
-
-Next.js and TypeScript in the browser, Python on the server, PostgreSQL, LLMs via OpenRouter; thousands of automated tests and CI on every change; hosted in Germany/EU.
+Next.js, TypeScript, FastAPI, PostgreSQL; hosted in the EU.
 
 ## Contact
 
-Shabbir · [shabbir.pro](https://shabbir.pro)
+Shabbir Ahmed Shuvo · [shabbir.pro](https://shabbir.pro)
